@@ -1,0 +1,22 @@
+[project]
+name = "epphelper"
+version = "0.1.0"
+description = "EnergyPlus epJSON feature extractor"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=8.0.0",
+]
+
+[project.optional-dependencies]
+idf_feature_extractor = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+idf-feature-extractor = "idf_feature_extractor.cli:main"
+energy-feature-extractor = "idf_feature_extractor.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
